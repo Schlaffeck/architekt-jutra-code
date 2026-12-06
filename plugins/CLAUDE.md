@@ -395,3 +395,12 @@ The host passes context to your plugin via the iframe's URL hash fragment. The S
 - Product detail info badge (`product.detail.info`) showing "Box: 120cm/12cm/48cm"
 - Domain types and formatters in `src/domain.ts`
 - Validation and error handling in the save flow
+
+### Delivery Options Plugin
+
+`plugins/delivery-options/` (port 3010) demonstrates combining global objects with per-product data:
+- Global delivery option definitions via `thisPlugin.objects` (type: "delivery-option"), managed from a `menu.main` page
+- Admin-only write UI gated on the `PLUGIN_MANAGEMENT` JWT permission (see `src/permissions.ts`)
+- Per-product restrictions via `thisPlugin.getData/setData`, stored as an exclusion list (`disabledOptionIds`) so every option — including ones added later — is available by default
+- Product detail tab (`product.detail.tabs`) with checkboxes, editable by users with `EDIT`
+- Product detail info (`product.detail.info`) listing the options available for the product
