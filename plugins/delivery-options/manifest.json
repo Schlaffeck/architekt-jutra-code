@@ -1,0 +1,27 @@
+{
+  "name": "Delivery Options",
+  "version": "1.0.0",
+  "url": "http://localhost:3010",
+  "description": "Defines delivery options and limits which ones are available per product",
+  "extensionPoints": [
+    {
+      "type": "menu.main",
+      "label": "Delivery Options",
+      "icon": "truck",
+      "path": "/",
+      "priority": 110
+    },
+    {
+      "type": "product.detail.tabs",
+      "label": "Delivery",
+      "path": "/product-delivery",
+      "priority": 70
+    },
+    {
+      "type": "product.detail.info",
+      "label": "Delivery Options",
+      "path": "/product-delivery-info",
+      "priority": 30
+    }
+  ]
+}

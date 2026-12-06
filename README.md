@@ -15,7 +15,8 @@ The core application acts as a lightweight host that manages plugin lifecycle, s
 │       └── category/           # Domain: categories
 ├── plugins/                    # Independent plugin modules
 │   ├── warehouse/              # Warehouse management plugin (Vite + TS)
-│   └── box-size/               # Box size calculator plugin (Vite + TS)
+│   ├── box-size/               # Box size calculator plugin (Vite + TS)
+│   └── delivery-options/       # Delivery options management plugin (Vite + TS)
 ├── compose.yml                 # Docker Compose (PostgreSQL 18)
 ├── start-dev.sh                # Single script to run everything locally
 └── .maister/                   # AI-assisted development artifacts
@@ -69,6 +70,7 @@ Edit each `.env` file and replace placeholder values with your actual API keys. 
 # Install plugin dependencies
 (cd plugins/warehouse && npm install)
 (cd plugins/box-size && npm install)
+(cd plugins/delivery-options && npm install)
 
 # Start everything (PostgreSQL + Spring Boot + all plugins)
 ./start-dev.sh
